@@ -3,7 +3,6 @@
    A value starting with "#" is treated as "not set yet": the link keeps its fallback href. */
 window.SBC = {
     ga4: "",                                   // GA4 measurement ID, e.g. "G-XXXXXXXXXX". Empty = analytics off
-    quoteEndpoint: "",                         // URL that accepts the quote form as JSON. Empty = the brief opens in WhatsApp instead
     links: {
         // A) Book and pay now (Acuity, one link per service)
         studioRental:   "#PLACEHOLDER-acuity-studio-rental",

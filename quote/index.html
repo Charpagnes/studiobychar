@@ -9,9 +9,9 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="stylesheet" href="/css/v5.css?v=5">
-    <link rel="stylesheet" href="/css/pages.css?v=2">
+    <link rel="stylesheet" href="/css/pages.css?v=3">
     <script src="/js/config.js"></script>
-    <script src="/js/v5.js?v=4" defer></script>
+    <script src="/js/v5.js?v=5" defer></script>
 
     <title>Get a Quote | Product Photography Chiang Mai | Studio by Char</title>
     <meta name="description" content="Get a quote for product photography Chiang Mai, fashion and video production at Studio by Char. Tell us about your brand, shots and dates.">
@@ -63,45 +63,12 @@
 
     <section class="section on-lilac">
         <div class="wrap">
-            <form class="form" id="quote-form" action="/thank-you/" method="post">
-                <div class="row two">
-                    <label>Your name<input type="text" name="name" autocomplete="name" required></label>
-                    <label>Email, LINE or WhatsApp<input type="text" name="contact" autocomplete="email" required></label>
-                </div>
-                <div class="row two">
-                    <label>Brand<input type="text" name="brand" autocomplete="organization" required></label>
-                    <label>What do you sell?<input type="text" name="sells" required></label>
-                </div>
-                <div class="row two">
-                    <label>Project type
-                        <select name="type" required>
-                            <option value="">Choose one</option>
-                            <option>Product photography</option>
-                            <option>Fashion and beauty</option>
-                            <option>Video production</option>
-                            <option>Something else</option>
-                        </select>
-                    </label>
-                    <label>How many shots?<input type="text" name="shots" inputmode="numeric" placeholder="A rough number is fine"></label>
-                </div>
-                <div class="row two">
-                    <label>Where will it be used?
-                        <select name="usage">
-                            <option value="">Choose one</option>
-                            <option>Social media</option>
-                            <option>Website or online shop</option>
-                            <option>Ads</option>
-                            <option>Print</option>
-                            <option>A mix</option>
-                        </select>
-                    </label>
-                    <label>Ideal dates<input type="text" name="dates" placeholder="Or a rough window"></label>
-                </div>
-                <label>Budget range<input type="text" name="budget" placeholder="Your range, in baht or your currency"></label>
-                <label>References <small>Links or ideas you love</small><textarea name="references" id="references"></textarea></label>
-                <div class="btn-row"><button type="submit" class="btn btn-pink">Send the brief</button></div>
-                <p><small>We reply by email, LINE or WhatsApp, whichever you gave us.</small></p>
-            </form>
+            <p class="mix-note" id="mix-note" hidden>Your mix: <strong id="mix-text"></strong>. Pop it in the References box so we know.</p>
+            <!-- Studio Ninja form "Website Quote Form". Edit the questions in Studio Ninja: Settings, Contact Form. -->
+            <iframe class="quote-frame" id="sn-quote-form" title="Quote request form" height="1175"
+                src="https://app.studioninja.co/contactform/parser/0a800fc9-9740-1f65-8197-8453dc3b3d06/0a800fc9-9740-1f65-8197-8453dc4e3d08"></iframe>
+            <script data-iframe-id="sn-quote-form" src="https://app.studioninja.co/client-assets/form-render/assets/scripts/iframeResizer.js" async></script>
+            <p><small>Form not loading? <a href="https://app.studioninja.co/contactform/hosted/0a800fc9-9740-1f65-8197-8453dc3b3d06/0a800fc9-9740-1f65-8197-8453dc4e3d08" target="_blank" rel="noopener">Open it in a new tab</a>. We reply by email, LINE or WhatsApp, whichever you gave us.</small></p>
         </div>
     </section>
 
