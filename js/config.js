@@ -16,8 +16,8 @@ window.SBC = {
         // C) Quote form
         quote:          "/quote/",
         // Chat
-        line:           "https://line.me/R/ti/p/@PLACEHOLDER",
-        whatsapp:       "https://wa.me/66000000000",
+        line:           "https://line.me/R/ti/p/@898rvyow",
+        whatsapp:       "https://wa.me/66808787724",
         // Social proof and elsewhere
         timeOut:        "#PLACEHOLDER-time-out-article",
         shotByChar:     "https://shotbychar.com",
