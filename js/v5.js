@@ -101,32 +101,23 @@
         updateMix();
     }
 
-    // Quote form: prefill from the picker, then send the brief
-    var qf = document.getElementById("quote-form");
-    if (qf) {
+    // Quote form (Studio Ninja iframe): show the picker's choice, and move the whole page to /thank-you/ after sending
+    var quoteFrame = document.getElementById("sn-quote-form");
+    if (quoteFrame) {
         var params = new URLSearchParams(location.search);
         if (params.get("concept") && params.get("set")) {
-            qf.elements.references.value = "Mix and match: The Concept (" + params.get("concept") + ") with The Set (" + params.get("set") + ")";
+            document.getElementById("mix-text").textContent = "The Concept (" + params.get("concept") + ") with The Set (" + params.get("set") + ")";
+            document.getElementById("mix-note").hidden = false;
         }
-        qf.addEventListener("submit", function (e) {
-            e.preventDefault();
-            var data = {};
-            new FormData(qf).forEach(function (v, k) { data[k] = v; });
+        var checkSent = function () {
+            var path = "";
+            try { path = quoteFrame.contentWindow.location.pathname; } catch (e) { return; } // still on Studio Ninja
+            if (path.indexOf("/thank-you") !== 0) return;
             gtag("event", "quote_submitted");
-            var done = function () { location.href = "/thank-you/"; };
-            if (cfg.quoteEndpoint) {
-                fetch(cfg.quoteEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
-                    .then(function (r) { if (!r.ok) throw new Error(r.status); done(); })
-                    .catch(function () { qf.querySelector("button").insertAdjacentText("afterend", " Something went wrong. Please message us on LINE or WhatsApp."); });
-            } else {
-                var wa = (cfg.links.whatsapp || "").split("?")[0];
-                var text = "New quote request\nName: " + data.name + "\nContact: " + data.contact + "\nBrand: " + data.brand + "\nSells: " + data.sells +
-                    "\nProject: " + data.type + "\nShots: " + data.shots + "\nUsage: " + data.usage + "\nDates: " + data.dates +
-                    "\nBudget: " + data.budget + "\nReferences: " + data.references;
-                window.open(wa + "?text=" + encodeURIComponent(text), "_blank", "noopener");
-                done();
-            }
-        });
+            location.href = "/thank-you/";
+        };
+        quoteFrame.addEventListener("load", checkSent);
+        checkSent();
     }
 
     // Folder tiles: tap the tab to open or close (hover does the same on desktop through CSS)
